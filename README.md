@@ -1,4 +1,4 @@
-## Ledger
+ ## Ledger
 
 A passion project which ill be starting.
 
@@ -9,49 +9,36 @@ The idea came from me calculating how much money i have spent over the past few 
 So i was chatting with ChatGPT and i got this idea and i wrote it down in my BrainScrapyard and today is the day where i start working on this.
 
 The main functionality which i pointed out in this repo is in the following lines:
-**Project Name:** Ledger
-**Project Type:** Desktop Application / browser
-**Platform:** browser????
-**Development Approach:** Long term, milestone based development
-**Initial Currency:** PKR (Pakistani Rupee)
-**Storage:** Local SQLite Database
-**Internet Requirement:** None for core functionality
+    **Project Name:** Ledger
+    **Project Type:** Desktop Application / browser
+    **Platform:** browser????
+    **Development Approach:** Long term, milestone based development
+    **Initial Currency:** PKR (Pakistani Rupee)
+    **Storage:** Local SQLite Database
+    **Internet Requirement:** None for core functionality
 
 ## Technology Stack
 
-## Frontend
-- React
-- TypeScript
-- Tailwind CSS
-- Recharts
-- Lucide Icons
+### Frontend & Application Layer
+- **Build Tool:** Vite
+- **Framework:** React
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS
+- **Charts:** Recharts
+- **Icons:** Lucide Icons
 
-## Desktop Framework
-- Tauri 2
+### Local Database & Portability
+- **Local Storage Engine:** IndexedDB (managed via Dexie.js)
+- **Backups & Exports:** JSON full-database backup/restore, CSV, and PDF exports
 
-## Backend
-- Rust
-- Tauri Commands
-
-## Database
-- SQLite
-
-## Development Tools
+### Development Tools
 - Visual Studio Code
 - Node.js (LTS)
-- Rust (Stable)
-- Git
-- GitHub
+- Git & GitHub
 - Antigravity (AI-assisted development)
 
-## Why This Stack?
-
-React and TypeScript will provide a flexible frontend development environment.
-
-Tauri will package the application as a lightweight Windows desktop application.
-
-Rust will handle native desktop operations and backend functionality.
-
-SQLite will store all financial records locally without requiring a database server.
-
-Recharts will provide interactive visualizations for financial analytics.
+### Why This Stack?
+- **React + TypeScript** provides a modular, type-safe component architecture for building responsive financial interfaces.
+- **Tailwind CSS** enables a fast, minimalist dark-mode design system without unnecessary CSS bloat.
+- **IndexedDB (Dexie.js)** keeps all financial data strictly offline and local inside the browser with instant querying and zero backend server setup.
+- **Recharts** renders clean, interactive visualizations for spending breakdowns and monthly comparisons.
