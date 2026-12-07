@@ -1,4 +1,4 @@
-import { Account, MonthlyBudget, Transaction } from '../types/finance';
+import type { Account, MonthlyBudget, Transaction } from '../types/finance';
 
 export const mockAccounts: Account[] = [
   { id: 'acc-1', name: 'Bank Account', type: 'bank', balancePaisa: 4500000 }, // Rs. 45,000
