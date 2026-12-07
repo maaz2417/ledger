@@ -5,6 +5,19 @@ The app which came to my mind by talking to ChatGPT and just wanting something t
 This is a web based application for money tracking.
 More is coming to it as my ideas increase but yes for now this is the tech stack and idea behind it.
 ---
+ **Private by default. Simple by design. Accurate by nature.**
+
+- **Project Name:** Ledger
+- **Project Type:** Web Application (Local-First)
+- **Target Platform:** Web Browser (Desktop & Mobile Responsive)
+- **Project Status:** Planning
+- **Initial Version:** 0.1.0
+- **Development Model:** Long term, milestone based development
+- **Initial Currency:** PKR
+- **Storage:** Local Browser Database (IndexedDB via Dexie.js)
+- **Internet Requirement:** None for core functionality
+- **Application Developer:** Maaz Arshad Akhund
+---
 ## Technology Stack
 
 ### Frontend & Application Layer
