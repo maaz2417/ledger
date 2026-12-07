@@ -11,8 +11,8 @@ So i was chatting with ChatGPT and i got this idea and i wrote it down in my Bra
 The main functionality which i pointed out in this repo is in the following lines:
 **Project Name:** Ledger
 **Project Type:** Desktop Application / browser
-**Platform:** broswer????
-Development Approach: Long-term, milestone-based development
-Initial Currency: PKR (Pakistani Rupee)
-Storage: Local SQLite Database
-Internet Requirement: None for core functionality
+**Platform:** browser????
+**Development Approach:** Long term, milestone based development
+**Initial Currency:** PKR (Pakistani Rupee)
+**Storage:** Local SQLite Database
+**Internet Requirement:** None for core functionality
