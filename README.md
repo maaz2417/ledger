@@ -16,3 +16,42 @@ The main functionality which i pointed out in this repo is in the following line
 **Initial Currency:** PKR (Pakistani Rupee)
 **Storage:** Local SQLite Database
 **Internet Requirement:** None for core functionality
+
+## Technology Stack
+
+## Frontend
+- React
+- TypeScript
+- Tailwind CSS
+- Recharts
+- Lucide Icons
+
+## Desktop Framework
+- Tauri 2
+
+## Backend
+- Rust
+- Tauri Commands
+
+## Database
+- SQLite
+
+## Development Tools
+- Visual Studio Code
+- Node.js (LTS)
+- Rust (Stable)
+- Git
+- GitHub
+- Antigravity (AI-assisted development)
+
+## Why This Stack?
+
+React and TypeScript will provide a flexible frontend development environment.
+
+Tauri will package the application as a lightweight Windows desktop application.
+
+Rust will handle native desktop operations and backend functionality.
+
+SQLite will store all financial records locally without requiring a database server.
+
+Recharts will provide interactive visualizations for financial analytics.
