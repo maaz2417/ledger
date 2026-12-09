@@ -4,21 +4,22 @@ export interface Account {
   id: string;
   name: string;
   type: 'cash' | 'bank' | 'wallet' | 'savings';
-  balancePaisa: number; // Stored in integer paisa (100 paisa = 1 PKR)
+  openingBalancePaisa: number; // Starting balance before recorded transactions
 }
 
 export interface Transaction {
   id: string;
   title: string;
-  amountPaisa: number; // Always positive; 'type' decides if it adds or subtracts
+  amountPaisa: number; // Always positive integer paisa
   type: TransactionType;
   category: string;
   accountId: string;
-  date: string; // YYYY-MM-DD format
+  date: string; // YYYY-MM-DD
   notes?: string;
+  createdAt: number; // Timestamp for sorting entries on the same day
 }
 
 export interface MonthlyBudget {
-  month: string; // e.g., "2026-12"
+  month: string; // Primary key, e.g., "2026-12"
   overallLimitPaisa: number;
 }
