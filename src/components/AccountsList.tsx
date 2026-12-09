@@ -1,12 +1,13 @@
 import { Landmark, Smartphone, Banknote, PiggyBank } from 'lucide-react';
-import type { Account } from '../types/finance';
+import type { Account, Transaction } from '../types/finance';
 import { formatPKR } from '../utils/format';
 
 interface AccountsListProps {
   accounts: Account[];
+  transactions: Transaction[];
 }
 
-export function AccountsList({ accounts }: AccountsListProps) {
+export function AccountsList({ accounts, transactions }: AccountsListProps) {
   const getAccountIcon = (type: Account['type']) => {
     switch (type) {
       case 'bank':
@@ -18,6 +19,14 @@ export function AccountsList({ accounts }: AccountsListProps) {
       default:
         return <Banknote className="w-4 h-4 text-zinc-300" />;
     }
+  };
+
+  const getAccountBalance = (account: Account) => {
+    const netTransactions = transactions
+      .filter((tx) => tx.accountId === account.id)
+      .reduce((sum, tx) => (tx.type === 'income' ? sum + tx.amountPaisa : sum - tx.amountPaisa), 0);
+
+    return account.openingBalancePaisa + netTransactions;
   };
 
   return (
@@ -44,7 +53,7 @@ export function AccountsList({ accounts }: AccountsListProps) {
             </div>
 
             <span className="text-sm font-semibold text-zinc-100">
-              {formatPKR(account.balancePaisa)}
+              {formatPKR(getAccountBalance(account))}
             </span>
           </div>
         ))}
