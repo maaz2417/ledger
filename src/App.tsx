@@ -1,23 +1,49 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useLiveQuery } from 'dexie-react-hooks';
 import { Sidebar, type NavTab } from './components/Sidebar';
 import { SummaryCards } from './components/SummaryCard';
 import { RecentTransactions } from './components/RecentTransactions';
 import { AccountsList } from './components/AccountsList';
-import { mockAccounts, mockMonthlyBudget, mockTransactions } from './data/mockData';
+import { db, initializeDatabase } from './db/database';
 
 function App() {
   const [activeTab, setActiveTab] = useState<NavTab>('overview');
 
-  // Calculate totals dynamically from sample data
-  const totalBalancePaisa = mockAccounts.reduce((sum, acc) => sum + acc.balancePaisa, 0);
+  // Seed default accounts and budget on first launch
+  useEffect(() => {
+    initializeDatabase();
+  }, []);
 
-  const monthlyIncomePaisa = mockTransactions
+  // Live reactive queries from IndexedDB
+  const accounts = useLiveQuery(() => db.accounts.toArray(), []) ?? [];
+  const transactions = useLiveQuery(() => db.transactions.toArray(), []) ?? [];
+  const currentBudget = useLiveQuery(() => db.budgets.get('2026-12'), []);
+
+  // Calculate live totals
+  const openingTotalPaisa = accounts.reduce((sum, acc) => sum + acc.openingBalancePaisa, 0);
+
+  const totalIncomePaisa = transactions
     .filter((tx) => tx.type === 'income')
     .reduce((sum, tx) => sum + tx.amountPaisa, 0);
 
-  const monthlyExpensePaisa = mockTransactions
+  const totalExpensePaisa = transactions
     .filter((tx) => tx.type === 'expense')
     .reduce((sum, tx) => sum + tx.amountPaisa, 0);
+
+  const totalBalancePaisa = openingTotalPaisa + totalIncomePaisa - totalExpensePaisa;
+
+  // Filter current month (December 2026) for monthly cards
+  const monthlyTransactions = transactions.filter((tx) => tx.date.startsWith('2026-12'));
+
+  const monthlyIncomePaisa = monthlyTransactions
+    .filter((tx) => tx.type === 'income')
+    .reduce((sum, tx) => sum + tx.amountPaisa, 0);
+
+  const monthlyExpensePaisa = monthlyTransactions
+    .filter((tx) => tx.type === 'expense')
+    .reduce((sum, tx) => sum + tx.amountPaisa, 0);
+
+  const monthlyLimitPaisa = currentBudget?.overallLimitPaisa ?? 2500000;
 
   return (
     <div className="min-h-screen bg-zinc-950 text-zinc-100 flex flex-col lg:flex-row">
@@ -32,12 +58,10 @@ function App() {
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
               <div>
                 <h1 className="text-2xl font-semibold tracking-tight text-zinc-100">Overview</h1>
-                <p className="text-sm text-zinc-400">
-                  Your December 2026 financial snapshot (Sample Data)
-                </p>
+                <p className="text-sm text-zinc-400">December 2026 financial snapshot</p>
               </div>
-              <span className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-zinc-900 border border-zinc-800 text-zinc-400 self-start sm:self-auto">
-                Milestone 1 • UI Shell
+              <span className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 self-start sm:self-auto">
+                IndexedDB Connected
               </span>
             </div>
 
@@ -46,20 +70,20 @@ function App() {
               totalBalancePaisa={totalBalancePaisa}
               monthlyIncomePaisa={monthlyIncomePaisa}
               monthlyExpensePaisa={monthlyExpensePaisa}
-              monthlyLimitPaisa={mockMonthlyBudget.overallLimitPaisa}
+              monthlyLimitPaisa={monthlyLimitPaisa}
             />
 
             {/* Lower Grid: Recent Transactions (2 cols) + Accounts (1 col) */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               <div className="lg:col-span-2">
                 <RecentTransactions
-                  transactions={mockTransactions}
-                  accounts={mockAccounts}
+                  transactions={transactions}
+                  accounts={accounts}
                   onViewAll={() => setActiveTab('transactions')}
                 />
               </div>
               <div>
-                <AccountsList accounts={mockAccounts} />
+                <AccountsList accounts={accounts} transactions={transactions} />
               </div>
             </div>
           </div>
@@ -70,7 +94,7 @@ function App() {
               {activeTab} Module
             </h2>
             <p className="text-sm text-zinc-400 mb-4">
-              This section is scheduled for upcoming milestones.
+              Coming right up in the next step!
             </p>
             <button
               onClick={() => setActiveTab('overview')}
