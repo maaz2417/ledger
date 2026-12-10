@@ -6,6 +6,7 @@ import { SummaryCards } from './components/SummaryCards';
 import { RecentTransactions } from './components/RecentTransactions';
 import { AccountsList } from './components/AccountsList';
 import { TransactionModal } from './components/TransactionModal';
+import { TransactionsPage } from './components/TransactionsPage';
 import { db, initializeDatabase } from './db/database';
 import type { Transaction } from './types/finance';
 
@@ -51,14 +52,18 @@ function App() {
     setIsModalOpen(true);
   };
 
+  const openEditModal = (transaction: Transaction) => {
+    setEditingTransaction(transaction);
+    setIsModalOpen(true);
+  };
+
   return (
     <div className="min-h-screen bg-zinc-950 text-zinc-100 flex flex-col lg:flex-row">
       <Sidebar activeTab={activeTab} onSelectTab={setActiveTab} />
 
       <main className="flex-1 p-5 sm:p-8 max-w-7xl mx-auto w-full">
-        {activeTab === 'overview' ? (
+        {activeTab === 'overview' && (
           <div className="space-y-6">
-            {/* Page Header + Add Button */}
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
               <div>
                 <h1 className="text-2xl font-semibold tracking-tight text-zinc-100">Overview</h1>
@@ -73,7 +78,6 @@ function App() {
               </button>
             </div>
 
-            {/* Top 4 Summary Cards */}
             <SummaryCards
               totalBalancePaisa={totalBalancePaisa}
               monthlyIncomePaisa={monthlyIncomePaisa}
@@ -81,7 +85,6 @@ function App() {
               monthlyLimitPaisa={monthlyLimitPaisa}
             />
 
-            {/* Lower Grid */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               <div className="lg:col-span-2">
                 <RecentTransactions
@@ -95,13 +98,24 @@ function App() {
               </div>
             </div>
           </div>
-        ) : (
+        )}
+
+        {activeTab === 'transactions' && (
+          <TransactionsPage
+            transactions={transactions}
+            accounts={accounts}
+            onAddNew={openAddModal}
+            onEdit={openEditModal}
+          />
+        )}
+
+        {activeTab !== 'overview' && activeTab !== 'transactions' && (
           <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-8 text-center max-w-md mx-auto mt-12">
             <h2 className="text-lg font-semibold text-zinc-100 capitalize mb-2">
               {activeTab} Module
             </h2>
             <p className="text-sm text-zinc-400 mb-4">
-              Building the full Transactions view next!
+              Scheduled for upcoming milestones.
             </p>
             <button
               onClick={() => setActiveTab('overview')}
@@ -113,7 +127,6 @@ function App() {
         )}
       </main>
 
-      {/* Add / Edit Transaction Modal */}
       <TransactionModal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
