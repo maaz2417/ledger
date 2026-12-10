@@ -51,3 +51,5 @@ More is coming to it as my ideas increase but yes for now this is the tech stack
 - Multi-currency support and conversion.
 - Receipt attachment support.
 - Optional desktop packaging via Tauri.
+
+## Things Done So Far
