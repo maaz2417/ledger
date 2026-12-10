@@ -61,3 +61,5 @@ More is coming to it as my ideas increase but yes for now this is the tech stack
 - Milestone 1 completed
  - tag made on github
  - setup files for milestone 2
+ - transaction page and model made for 
+ - milesotone 2 done
