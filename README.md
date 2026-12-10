@@ -57,4 +57,3 @@ More is coming to it as my ideas increase but yes for now this is the tech stack
  - Setup of files for 1st milestone
  - Setup configs and folders for milestone one
  - Setup files and started coding for milestone 1
- - Typescript and database config
