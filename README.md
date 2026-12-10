@@ -59,3 +59,4 @@ More is coming to it as my ideas increase but yes for now this is the tech stack
  - Setup files and started coding for milestone 1
  - Typescript and database config
 - Milestone 1 completed
+ - tag made on github
