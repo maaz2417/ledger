@@ -60,3 +60,4 @@ More is coming to it as my ideas increase but yes for now this is the tech stack
  - Typescript and database config
 - Milestone 1 completed
  - tag made on github
+ - setup files for milestone 2
