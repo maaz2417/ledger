@@ -54,4 +54,3 @@ More is coming to it as my ideas increase but yes for now this is the tech stack
 
 ## Things Done So Far
  - Setup of files
- - Setup of files for 1st milestone
