@@ -55,4 +55,3 @@ More is coming to it as my ideas increase but yes for now this is the tech stack
 ## Things Done So Far
 - Milestone 1
 - Milestone 2
-- Milestone 3 on the way
