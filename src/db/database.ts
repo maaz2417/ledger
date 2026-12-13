@@ -1,27 +1,42 @@
 import Dexie, { type EntityTable } from 'dexie';
-import type { Account, MonthlyBudget, Transaction } from '../types/finance';
+import type {
+  Account,
+  CategoryBudget,
+  MonthlyBudget,
+  Transaction,
+  Transfer,
+} from '../types/finance';
 
-// Define the database class with strongly typed tables
 class LedgerDatabase extends Dexie {
   transactions!: EntityTable<Transaction, 'id'>;
   accounts!: EntityTable<Account, 'id'>;
+  transfers!: EntityTable<Transfer, 'id'>;
   budgets!: EntityTable<MonthlyBudget, 'month'>;
+  categoryBudgets!: EntityTable<CategoryBudget, 'id'>;
 
   constructor() {
     super('LedgerDB');
 
-    // Version 1 schema: list indexed fields for fast querying
+    // Version 1 (Milestone 2)
     this.version(1).stores({
       transactions: 'id, type, category, accountId, date, createdAt',
       accounts: 'id, name, type',
       budgets: 'month',
+    });
+
+    // Version 2 (Milestone 3): Adds transfers & categoryBudgets without wiping existing data
+    this.version(2).stores({
+      transactions: 'id, type, category, accountId, date, createdAt',
+      accounts: 'id, name, type',
+      transfers: 'id, fromAccountId, toAccountId, date, createdAt',
+      budgets: 'month',
+      categoryBudgets: 'id, month, category',
     });
   }
 }
 
 export const db = new LedgerDatabase();
 
-// Seed default accounts & December 2026 limit if database is empty
 export async function initializeDatabase() {
   const accountCount = await db.accounts.count();
 
@@ -40,7 +55,7 @@ export async function initializeDatabase() {
   if (!existingBudget) {
     await db.budgets.put({
       month: currentMonth,
-      overallLimitPaisa: 2500000, // Default Rs. 25,000 limit (editable later)
+      overallLimitPaisa: 2500000, // Default Rs. 25,000 limit
     });
   }
 }
