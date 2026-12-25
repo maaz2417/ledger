@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { BudgetsPage } from './components/BudgetsPage';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { Plus } from 'lucide-react';
 import { Sidebar, type NavTab } from './components/Sidebar';
