@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { BudgetsPage } from './components/BudgetsPage';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { Plus } from 'lucide-react';
 import { Sidebar, type NavTab } from './components/Sidebar';
@@ -9,6 +8,7 @@ import { AccountsList } from './components/AccountsList';
 import { TransactionModal } from './components/TransactionModal';
 import { TransactionsPage } from './components/TransactionsPage';
 import { AccountsPage } from './components/AccountsPage';
+import { BudgetsPage } from './components/BudgetsPage';
 import { db, initializeDatabase } from './db/database';
 import type { Transaction } from './types/finance';
 
@@ -25,6 +25,8 @@ function App() {
   const transactions = useLiveQuery(() => db.transactions.toArray(), []) ?? [];
   const transfers = useLiveQuery(() => db.transfers.toArray(), []) ?? [];
   const currentBudget = useLiveQuery(() => db.budgets.get('2026-12'), []);
+  const categoryBudgets =
+    useLiveQuery(() => db.categoryBudgets.where('month').equals('2026-12').toArray(), []) ?? [];
 
   const openingTotalPaisa = accounts.reduce((sum, acc) => sum + acc.openingBalancePaisa, 0);
 
@@ -36,7 +38,7 @@ function App() {
     .filter((tx) => tx.type === 'expense')
     .reduce((sum, tx) => sum + tx.amountPaisa, 0);
 
-  // Note: Internal transfers cancel out across total net balance!
+  // Internal transfers cancel out across total net balance
   const totalBalancePaisa = openingTotalPaisa + totalIncomePaisa - totalExpensePaisa;
 
   const monthlyTransactions = transactions.filter((tx) => tx.date.startsWith('2026-12'));
@@ -125,22 +127,34 @@ function App() {
           />
         )}
 
-        {activeTab !== 'overview' && activeTab !== 'transactions' && activeTab !== 'accounts' && (
-          <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-8 text-center max-w-md mx-auto mt-12">
-            <h2 className="text-lg font-semibold text-zinc-100 capitalize mb-2">
-              {activeTab} Module
-            </h2>
-            <p className="text-sm text-zinc-400 mb-4">
-              Building the Budgets module next!
-            </p>
-            <button
-              onClick={() => setActiveTab('overview')}
-              className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-sm font-medium text-white transition-colors"
-            >
-              Back to Overview
-            </button>
-          </div>
+        {activeTab === 'budgets' && (
+          <BudgetsPage
+            month="2026-12"
+            overallBudget={currentBudget}
+            categoryBudgets={categoryBudgets}
+            transactions={transactions}
+          />
         )}
+
+        {activeTab !== 'overview' &&
+          activeTab !== 'transactions' &&
+          activeTab !== 'accounts' &&
+          activeTab !== 'budgets' && (
+            <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-8 text-center max-w-md mx-auto mt-12">
+              <h2 className="text-lg font-semibold text-zinc-100 capitalize mb-2">
+                {activeTab} Module
+              </h2>
+              <p className="text-sm text-zinc-400 mb-4">
+                Scheduled for upcoming milestones.
+              </p>
+              <button
+                onClick={() => setActiveTab('overview')}
+                className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-sm font-medium text-white transition-colors"
+              >
+                Back to Overview
+              </button>
+            </div>
+          )}
       </main>
 
       <TransactionModal
