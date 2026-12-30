@@ -219,7 +219,7 @@ export function AnalyticsPage({
                     borderRadius: '8px',
                     color: '#f4f4f5',
                   }}
-                  foratter={(value: number) => [`Rs. ${value.toLocaleString('en-PK')}`, 'Amount']}
+                  formatter={(value) => [`Rs. ${Number(value ?? 0).toLocaleString('en-PK')}`, 'Amount']}
                 />
                 <Bar dataKey="amount" radius={[6, 6, 0, 0]}>
                   {incomeVsExpenseData.map((entry, idx) => (
@@ -265,7 +265,7 @@ export function AnalyticsPage({
                         borderRadius: '8px',
                         color: '#f4f4f5',
                       }}
-                      formatter={(value: number) => [`Rs. ${value.toLocaleString('en-PK')}`, 'Spent']}
+                      formatter={(value) => [`Rs. ${Number(value ?? 0).toLocaleString('en-PK')}`, 'Spent']}
                     />
                   </PieChart>
                 </ResponsiveContainer>
