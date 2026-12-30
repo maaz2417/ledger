@@ -9,6 +9,7 @@ import { TransactionModal } from './components/TransactionModal';
 import { TransactionsPage } from './components/TransactionsPage';
 import { AccountsPage } from './components/AccountsPage';
 import { BudgetsPage } from './components/BudgetsPage';
+import { AnalyticsPage } from './components/AnalyticsPage';
 import { db, initializeDatabase } from './db/database';
 import type { Transaction } from './types/finance';
 
@@ -136,10 +137,21 @@ function App() {
           />
         )}
 
+        {activeTab === 'analytics' && (
+          <AnalyticsPage
+            month="2026-12"
+            transactions={transactions}
+            accounts={accounts}
+            overallBudget={currentBudget}
+            categoryBudgets={categoryBudgets}
+          />
+        )}
+
         {activeTab !== 'overview' &&
           activeTab !== 'transactions' &&
           activeTab !== 'accounts' &&
-          activeTab !== 'budgets' && (
+          activeTab !== 'budgets' &&
+          activeTab !== 'analytics' && (
             <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-8 text-center max-w-md mx-auto mt-12">
               <h2 className="text-lg font-semibold text-zinc-100 capitalize mb-2">
                 {activeTab} Module
